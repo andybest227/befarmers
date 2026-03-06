@@ -1,0 +1,208 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+/* Admin Dashboard Layout */
+.dashboard-wrapper {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f9fc;
+    font-family: "Inter", sans-serif;
+}
+
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #064e3b;
+    color: #fff;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+}
+
+.sidebar .logo {
+    font-weight: 700;
+    font-size: 20px;
+    padding: 20px;
+    background: #065f46;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar a {
+    color: #c7f9e8;
+    display: block;
+    padding: 12px 18px;
+    font-size: 15px;
+    transition: 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar a i {
+    margin-right: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #047857;
+    color: #fff;
+    border-left: 4px solid #34d399;
+}
+.sidebar a {
+    text-decoration: none;
+}
+.sidebar-footer {
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 18px;
+    color: #eaffea;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background: #ffffff;
+    color: #064e3b;
+    font-weight: 600;
+}
+
+@media (min-width: 992px) {
+    #adminSidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transform: none !important; /* keep visible on desktop */
+    }
+}
+
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    padding: 25px;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Top Navigation */
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Stats Cards */
+.card-stat {
+    border: none;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: rgba(0,0,0,0.05) 0px 4px 12px;
+    background: linear-gradient(135deg, #ffffff, #f3f4f6);
+    transition: 0.3s ease;
+}
+
+.card-stat:hover {
+    transform: translateY(-6px);
+    box-shadow: rgba(0,0,0,0.15) 0px 6px 18px;
+}
+
+/* Buttons */
+.btn-success {
+    background: #059669 !important;
+    border: none;
+}
+.btn-success:hover {
+    background: #047857 !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; translate: 0 5px; }
+    to { opacity: 1; translate: 0; }
+}
+
+/* Mobile Responsiveness */
+@media(max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media(max-width: 576px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .sidebar a {
+        padding: 12px;
+        font-size: 14px;
+        display: inline-block;
+    }
+}
+
+.navbar .form-control:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: #16a34a; /* forest green */
+}
+
+.navbar .dropdown-menu a:hover {
+    background-color: #e6f4ea;
+}
+
+/* Desktop Sidebar Show */
+@media(min-width: 992px){
+    #adminSidebar {
+        position: static;
+        transform: none!important;
+        visibility: visible !important;
+        width: 250px;
+        border-right: 1px solid #e0e0e0;
+    }
+}
+
+/* Main content push */
+.content-area {
+    flex: 1;
+}
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.offcanvas-body a {
+    text-decoration: none;
+}
+
+@media (max-width: 576px) {
+  #addTestimonyForm .col-md-1 button {
+    width: 100%;
+  }
+}
+
+.card-stat {
+  border-left: 4px solid #198754; /* green */
+  transition: all 0.2s ease-in-out;
+}
+.card-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}

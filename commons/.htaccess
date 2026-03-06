@@ -1,0 +1,18 @@
+# Enable URL rewriting
+RewriteEngine On
+
+
+RewriteBase /bfarmers
+
+# Redirect requests for files without .php to the actual .php files
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L]
+
+# Redirect requests for directories or existing files normally
+RewriteCond %{REQUEST_FILENAME} -d [OR]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Optional: remove trailing slash
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
